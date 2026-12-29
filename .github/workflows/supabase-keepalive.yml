@@ -14,13 +14,13 @@ jobs:
     steps:
       - name: Query the tasks table
         env:
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         shell: bash
         run: |
           set -euo pipefail
 
-          if [[ -z "$SUPABASE_SERVICE_ROLE_KEY" ]]; then
-            echo "::error::Add the SUPABASE_SERVICE_ROLE_KEY repository secret."
+          if [[ -z "$SUPABASE_SECRET_KEY" ]]; then
+            echo "::error::Add the SUPABASE_SECRET_KEY repository secret."
             exit 1
           fi
 
@@ -31,8 +31,8 @@ jobs:
             --write-out '%{http_code}' \
             --retry 2 \
             --retry-delay 5 \
-            --header "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
-            --header "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            --header "apikey: $SUPABASE_SECRET_KEY" \
+            --header "Authorization: Bearer $SUPABASE_SECRET_KEY" \
             "https://xtcaizositbouwmyugza.supabase.co/rest/v1/tasks?select=id&limit=1")
 
           if [[ "$status_code" != "200" ]]; then
