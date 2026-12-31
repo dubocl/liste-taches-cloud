@@ -24,10 +24,13 @@ jobs:
             exit 1
           fi
 
+          response_file=$(mktemp)
+          trap 'rm -f "$response_file"' EXIT
+
           status_code=$(curl \
             --silent \
             --show-error \
-            --output /dev/null \
+            --output "$response_file" \
             --write-out '%{http_code}' \
             --retry 2 \
             --retry-delay 5 \
@@ -36,6 +39,10 @@ jobs:
 
           if [[ "$status_code" != "200" ]]; then
             echo "::error::Supabase keep-alive request returned HTTP $status_code."
+            if [[ -s "$response_file" ]]; then
+              echo "Supabase response:"
+              cat "$response_file"
+            fi
             exit 1
           fi
 
