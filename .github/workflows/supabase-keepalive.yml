@@ -32,7 +32,6 @@ jobs:
             --retry 2 \
             --retry-delay 5 \
             --header "apikey: $SUPABASE_SECRET_KEY" \
-            --header "Authorization: Bearer $SUPABASE_SECRET_KEY" \
             "https://xtcaizositbouwmyugza.supabase.co/rest/v1/tasks?select=id&limit=1")
 
           if [[ "$status_code" != "200" ]]; then
